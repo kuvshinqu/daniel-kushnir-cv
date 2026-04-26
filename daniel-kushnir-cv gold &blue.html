@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Kushnir — Benefits & Payroll Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0d0f14;
+  --surface:  #12151c;
+  --card:     #181c25;
+  --gold:     #c9a84c;
+  --gold-dim: #8a6e2f;
+  --text:     #e8e4dc;
+  --muted:    #6b7280;
+  --subtle:   #2a2f3d;
+  --white:    #f5f2ec;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 8vw 4rem;
+  overflow: hidden;
+}
+
+.circle1, .circle2 {
+  position: absolute;
+  border: 1px solid var(--subtle);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.circle1 {
+  top: -10%; right: -5%;
+  width: 55vw; height: 55vw;
+  animation: rotateSlow 40s linear infinite;
+}
+.circle2 {
+  top: 15%; right: 5%;
+  width: 35vw; height: 35vw;
+  animation: rotateSlow 28s linear infinite reverse;
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 700px; }
+
+.hero-eyebrow {
+  font-weight: 200;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.1s forwards;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.25s forwards;
+}
+
+.hero-name em {
+  display: block;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: #9ca3af;
+  max-width: 44ch;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.55s forwards;
+}
+
+.contact-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.73rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--subtle);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+.contact-pill:hover {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: rgba(201,168,76,0.06);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 8vw;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+}
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold-dim);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: expandLine 1.2s ease 1.4s forwards;
+}
+@keyframes expandLine { to { transform: scaleX(1); } }
+
+/* ── MAIN CONTENT ── */
+.content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 8vw 8rem;
+}
+
+.section { margin-bottom: 5rem; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-num {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--subtle), transparent);
+}
+
+/* ── PROFILE CARD ── */
+.profile-card {
+  background: var(--card);
+  border: 1px solid var(--subtle);
+  border-radius: 2px;
+  padding: 2.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+.profile-card p {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: #c5bfb5;
+}
+
+.profile-card p strong {
+  color: var(--white);
+  font-weight: 400;
+}
+
+/* ── TWO-COL ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 4rem;
+}
+
+/* ── JOB ── */
+.job {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.job.visible { opacity: 1; transform: translateY(0); }
+
+.job::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.5rem;
+  width: 7px; height: 7px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.job::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: 1.2rem;
+  width: 1px;
+  height: calc(100% - 0.5rem);
+  background: linear-gradient(to bottom, var(--subtle), transparent);
+}
+
+.job-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.1rem;
+}
+
+.job-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.job-period {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+}
+
+.job-company {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+.job-bullets { list-style: none; }
+.job-bullets li {
+  font-size: 0.91rem;
+  color: #9ca3af;
+  line-height: 1.75;
+  padding-left: 1.2rem;
+  position: relative;
+  margin-bottom: 0.35rem;
+}
+.job-bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--gold-dim);
+  font-size: 0.72rem;
+  top: 0.22em;
+}
+
+/* ── SIDEBAR ── */
+.sidebar-block {
+  background: var(--card);
+  border: 1px solid var(--subtle);
+  border-radius: 2px;
+  padding: 1.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.sidebar-block-title {
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.1rem;
+  font-weight: 400;
+}
+
+.skill-group { margin-bottom: 1.1rem; }
+.skill-group:last-child { margin-bottom: 0; }
+
+.skill-group-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.tag {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  border: 1px solid var(--subtle);
+  border-radius: 2px;
+  padding: 0.18rem 0.5rem;
+  transition: color 0.2s, border-color 0.2s;
+  cursor: default;
+}
+.tag:hover { color: var(--gold); border-color: var(--gold-dim); }
+.tag.expert { color: var(--white); border-color: #2e3347; background: #1e2231; }
+
+.lang-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--subtle);
+  font-size: 0.87rem;
+}
+.lang-row:last-child { border-bottom: none; }
+.lang-level {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+
+.edu-degree {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 0.3rem;
+}
+.edu-school {
+  font-size: 0.73rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+  font-style: italic;
+}
+.edu-note {
+  font-size: 0.8rem;
+  color: #6b7280;
+  line-height: 1.65;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--subtle);
+}
+
+@media (max-width: 768px) {
+  .two-col { grid-template-columns: 1fr; gap: 2rem; }
+  .hero { padding: 4rem 6vw 3rem; }
+  .content { padding: 0 6vw 5rem; }
+  .circle1, .circle2 { display: none; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="circle1"></div>
+  <div class="circle2"></div>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Benefits &amp; Payroll Specialist · Valencia, Spain</p>
+    <h1 class="hero-name">
+      Daniel
+      <em>Kushnir</em>
+    </h1>
+    <p class="hero-desc">
+      5+ years orchestrating complex payroll &amp; benefits for thousands of employees — backed by a Software Engineering degree that turns HR data into precision systems.
+    </p>
+    <div class="hero-contacts">
+      <a class="contact-pill" href="mailto:kushnirdanilq@gmail.com">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        kushnirdanilq@gmail.com
+      </a>
+      <a class="contact-pill" href="https://www.linkedin.com/in/daniel-kushnir-240b18162/" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/daniel-kushnir
+      </a>
+      <span class="contact-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Valencia, Spain
+      </span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span class="scroll-line"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<div class="content">
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Profile</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="profile-card">
+      <p>
+        Detail-oriented Benefits &amp; Payroll Specialist with <strong>5+ years</strong> managing complex payroll and benefits for up to <strong>3,000+ employees</strong>. A Software Engineering background enables a uniquely analytical approach — optimising HRIS workflows, ensuring complete data integrity, and building automated reporting solutions that go beyond what traditional HR practitioners deliver. Deep expertise in <strong>U.S. labor compliance</strong> and <strong>Workday migration</strong>.
+      </p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <main>
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Experience</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">
+            <span class="job-title">Benefits Specialist / Processor</span>
+            <span class="job-period">Mar 2022 — Present</span>
+          </div>
+          <div class="job-company">Apex Global Solutions</div>
+          <ul class="job-bullets">
+            <li>Oversee full benefits life-cycle — enrollment, terminations, deductions — for 3,000+ U.S. employees with a 100% compliance record.</li>
+            <li>Led core data migration to Workday, owning mapping accuracy and reducing manual entry significantly.</li>
+            <li>Reconcile payroll deductions against carrier invoices, identifying and resolving discrepancies that produced measurable annual savings.</li>
+            <li>Primary subject-matter expert for clients; onboard and train new team members on complex HRIS processes.</li>
+            <li>Generate advanced monthly integrity reports providing actionable insights for senior management.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">
+            <span class="job-title">Payroll / Benefits Processor</span>
+            <span class="job-period">Dec 2019 — Mar 2022</span>
+          </div>
+          <div class="job-company">Apex Global Solutions</div>
+          <ul class="job-bullets">
+            <li>Managed weekly payroll for 1,000+ employees with a 100% on-time delivery record.</li>
+            <li>Instrumental in building the company's first dedicated Benefits department and designing its core operational workflows from the ground up.</li>
+            <li>Partnered with Finance and HR to investigate complex payroll discrepancies, cutting resolution time considerably.</li>
+            <li>Compiled and verified high-volume payroll data for year-end reporting and external audits — zero-error submissions.</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside>
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Payroll &amp; Benefits</div>
+        <div class="skill-tags">
+          <span class="tag">Full-Cycle Payroll</span>
+          <span class="tag">Open Enrollment</span>
+          <span class="tag">Plan Reconciliation</span>
+          <span class="tag">Vendor Management</span>
+          <span class="tag">Month-End Closing</span>
+          <span class="tag">U.S. Labor Compliance</span>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">HRIS Systems</div>
+        <div class="skill-group">
+          <div class="skill-group-label">Expert</div>
+          <div class="skill-tags">
+            <span class="tag expert">Workday</span>
+            <span class="tag expert">Employee Navigator</span>
+            <span class="tag expert">Smartlinx</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Proficient</div>
+          <div class="skill-tags">
+            <span class="tag">Viventium</span>
+            <span class="tag">Selerix</span>
+            <span class="tag">Ease</span>
+            <span class="tag">MyBenefitsLink</span>
+            <span class="tag">Holsted Time</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Technical</div>
+        <div class="skill-tags">
+          <span class="tag expert">Advanced Excel</span>
+          <span class="tag">Pivot Tables</span>
+          <span class="tag">Power Query</span>
+          <span class="tag">Macros</span>
+          <span class="tag">Data Architecture</span>
+          <span class="tag">Process Mapping</span>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Education</div>
+        <div class="edu-degree">B.S. Software Engineering</div>
+        <div class="edu-school">Odessa National Telecommunications Academy · 2019–2023</div>
+        <div class="edu-note">Focus on Software Architecture &amp; Systems Design. Applies algorithmic and data-modelling logic directly to HR operations.</div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Languages</div>
+        <div class="lang-row"><span>English</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-row"><span>Russian</span><span class="lang-level">Native</span></div>
+        <div class="lang-row"><span>Ukrainian</span><span class="lang-level">Native</span></div>
+      </div>
+    </aside>
+  </div>
+
+</div>
+
+<footer>Daniel Kushnir · Benefits &amp; Payroll Specialist · Valencia, Spain</footer>
+
+<script>
+  const jobs = document.querySelectorAll('.job');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 130);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  jobs.forEach(j => observer.observe(j));
+</script>
+</body>
+</html>
